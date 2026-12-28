@@ -1,0 +1,350 @@
+#edit {
+  color: var(--blue);
+  background: #edf3ff;
+}
+.editing main,
+.editing #collapse,
+.editing #address {
+  display: none;
+}
+.editing #edit {
+  margin-left: auto;
+  background: var(--blue);
+  color: white;
+}
+#editor:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 302px;
+  grid-template-rows: auto 1fr;
+  height: calc(100dvh - 72px);
+}
+#edbar,
+#palette,
+#zoomBar,
+#edfoot,
+.pair {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#edbar {
+  grid-column: 1/-1;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+#edbar select {
+  flex: none;
+  max-width: 190px;
+}
+#edbar button,
+#palette button {
+  padding: 9px;
+}
+.divider {
+  border-left: 1px solid var(--line);
+  height: 22px;
+  margin: 0 5px;
+}
+#saved {
+  margin-right: auto;
+  color: #117665;
+  font-size: 12px;
+}
+#board {
+  position: relative;
+  overflow: hidden;
+  background: #f6f8fc;
+  min-height: 0;
+}
+#paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  stroke-width: 1;
+  cursor: crosshair;
+}
+#palette,
+#zoomBar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: white;
+  padding: 5px;
+  box-shadow: 0 3px 12px #25355113;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  gap: 3px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 32px);
+  font-size: 13px;
+}
+#zoomBar {
+  left: auto;
+  right: 16px;
+  top: auto;
+  bottom: 52px;
+  flex-direction: column;
+  font-size: 20px;
+}
+#palette .on,
+#panel .primary {
+  background: var(--blue);
+  color: white;
+}
+#edfoot {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  justify-content: space-between;
+  background: #fffffff0;
+  padding: 10px 16px;
+  color: #52647b;
+  font-size: 12px;
+  pointer-events: none;
+}
+#coords {
+  white-space: nowrap;
+}
+#panel {
+  overflow: auto;
+  background: white;
+  padding: 21px 18px;
+  border-left: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+#panel h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+#panel label {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  margin: 9px 0;
+  flex: 1;
+  min-width: 0;
+}
+#panel input:not([hidden]),
+#panel select {
+  display: block;
+  border: 1px solid #dae1ec;
+  color: #18283e;
+  border-radius: 8px;
+  background: #f8fafc;
+  padding: 8px;
+  font-size: 14px;
+  width: 100%;
+  margin-top: 4px;
+}
+#panel input:focus {
+  border-color: var(--blue);
+}
+#panel button {
+  width: 100%;
+  font-size: 13px;
+  margin: 6px 0;
+  background: #eef4ff;
+  color: #2056cf;
+}
+#panel button.danger {
+  color: #b23747;
+  background: #fff2f2;
+}
+#panel details {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+#panel summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+#checks,
+#edNotice:not(:empty) {
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin: 14px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  background: #eaf8f3;
+  color: #147862;
+  max-height: 150px;
+  overflow: auto;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#checks.warn,
+#edNotice:not(:empty) {
+  background: #fff4df;
+  color: #955615;
+}
+#edNotice:not(:empty) {
+  margin-top: 0;
+}
+#editor .pair label {
+  margin: 2px 0;
+}
+#editor p {
+  font-size: 13px;
+}
+.demo header strong,
+.demo #example {
+  color: #a45706;
+}
+.demo header span {
+  color: #955615;
+}
+#card .legs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+#card .legs button {
+  background: #edf3ff;
+  font-size: 12px;
+  padding: 7px;
+}
+#card .legs .on {
+  color: white;
+  background: var(--blue);
+}
+nav {
+  max-width: calc(100% - 226px);
+  flex-wrap: wrap;
+}
+@media (max-width: 1000px) {
+  #editor:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr) 242px;
+  }
+  #panel {
+    padding: 12px;
+  }
+  #palette button {
+    font-size: 0;
+    gap: 0;
+  }
+  #edbar {
+    gap: 2px;
+    padding: 6px;
+  }
+  header small {
+    font-size: 12px;
+  }
+  header {
+    gap: 6px;
+    padding: 0 14px;
+  }
+}
+@media (max-width: 760px) {
+  header small {
+    display: none;
+  }
+  #edit {
+    margin-left: auto;
+    font-size: 12px;
+  }
+  #full {
+    margin-left: 0;
+  }
+  #editor:not([hidden]) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(200px, 1fr) 33%;
+    height: calc(100dvh - 54px);
+  }
+  #panel {
+    border-top: 1px solid var(--line);
+  }
+  #edbar button {
+    padding: 6px;
+  }
+  #edbar select {
+    max-width: 125px;
+  }
+  #edfoot {
+    font-size: 10px;
+  }
+  #board #palette {
+    top: 5px;
+    left: 6px;
+    max-width: calc(100% - 10px);
+  }
+  #zoomBar {
+    bottom: 38px;
+    right: 6px;
+  }
+  #zoomBar button {
+    padding: 6px;
+  }
+  nav {
+    max-width: calc(100% - 136px);
+  }
+}
+@media (max-width: 530px) {
+  header span {
+    display: none;
+  }
+  header b {
+    display: none;
+  }
+  #saved {
+    order: 5;
+  }
+  #panel h2 {
+    display: none;
+  }
+  #palette button {
+    padding: 7px;
+  }
+  #edbar #copyFloor,
+  #edbar #newFloor {
+    font-size: 0;
+    gap: 0;
+  }
+}
+
+#paper text {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 11px;
+  fill: #587096;
+}
+#panel .primary {
+  background: #255ce6;
+  color: white;
+}
+#panel .primary:hover {
+  background: #174ccd;
+  color: white;
+}
+#edbar #example {
+  background: #edf3ff;
+  color: #255ce6;
+}
+.demo #edbar #example {
+  color: #934e00;
+  background: #fff2dc;
+}
+@media (max-width: 1000px) {
+  #zoomBar {
+    right: 6px;
+    bottom: 45px;
+  }
+  #zoomBar button {
+    padding: 6px;
+  }
+}
+
+#exchange-dialog #exchange-menu:not([hidden]) {display:grid;gap:5px}
+#exchange-dialog [hidden] {display:none}
+#exchange-dialog label {display:grid;gap:7px}
+#exchange-dialog button {margin:4px 0;text-align:left;justify-content:flex-start}
+#exchange-dialog button:not(:disabled) {background:#edf3ff;color:#225ce6}
+#exchange-dialog #exchange-apply:not(:disabled) {background:#255ce6;color:white}
+#exchange-error {color:#a52639}
+#exchange-description {font-weight:600}

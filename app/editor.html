@@ -1,0 +1,88 @@
+<div id="edbar">
+  <select id="efloor" aria-label="Этаж"></select>
+  <button id="newFloor" title="Новый этаж"><i data-lucide="plus"></i>Этаж</button>
+  <button id="copyFloor" title="Копировать этаж"><i data-lucide="copy"></i>Копия</button>
+  <span class="divider"></span>
+  <button id="undo" title="Отменить · Ctrl+Z"><i data-lucide="undo-2"></i></button>
+  <button id="redo" title="Повторить · Ctrl+Y"><i data-lucide="redo-2"></i></button>
+  <span id="saved" role="status"></span>
+  <button id="export"><i data-lucide="download"></i>Экспорт JSON</button>
+  <button id="backup" title="Резервная копия"><i data-lucide="copy"></i>Резервная копия</button
+  ><button id="import"><i data-lucide="upload"></i>Импорт</button>
+  <input hidden type="file" id="json" accept=".json,application/json" />
+  <button id="exchange" title="Обмен этажами">Обмен</button>
+  <button id="example">Демо</button>
+</div>
+<div id="board">
+  <svg id="paper" xmlns="http://www.w3.org/2000/svg" aria-label="План этажа"></svg>
+  <div id="palette"></div>
+  <div id="zoomBar">
+    <button id="less">−</button><button id="fit" title="Вписать план"><i data-lucide="maximize"></i></button
+    ><button id="more">+</button>
+  </div>
+  <div id="edfoot"><span id="hint"></span><span id="coords"></span></div>
+</div>
+<div id="panel">
+  <div id="edNotice" role="alert"></div>
+  <h2>Свойства</h2>
+  <div id="fields"></div>
+  <div id="checks"></div>
+  <details id="overlay-panel">
+    <summary>Наложение этажа</summary>
+    <label>Этаж для сравнения<select id="overlay-floor"></select></label>
+    <label
+      >Прозрачность контура<input
+        id="overlay-opacity"
+        type="range"
+        min=".1"
+        max=".9"
+        step=".05"
+        value=".45"
+    /></label>
+  </details>
+  <details id="base">
+    <summary>Подложка чертежа</summary>
+    <button id="loadImage">Загрузить изображение</button>
+    <input hidden type="file" accept="image/png,image/jpeg,image/webp" id="drawing" />
+    <div id="adjust">
+      <label>Ширина в клетках<input id="imgWidth" type="number" min="1" max="600" /></label>
+      <label>Непрозрачность<input id="imgOpacity" type="range" min="0" max="1" step=".05" /></label>
+      <div class="pair">
+        <label>X<input type="number" id="imgX" /></label><label>Y<input type="number" id="imgY" /></label>
+      </div>
+      <button id="clearImage" class="danger">Убрать подложку</button>
+    </div>
+  </details>
+  <details>
+    <summary>Управление проектом</summary>
+    <p>
+      Левая кнопка — инструмент. Правая — сдвиг. Колесо — масштаб. Delete удаляет выбранное. Esc отменяет
+      жест.
+    </p>
+    <button id="store">Сохранить локально</button>
+    <button id="restore" class="danger">Восстановить оригинал</button>
+  </details>
+</div>
+
+<dialog id="exchange-dialog" aria-labelledby="exchange-title">
+  <h2 id="exchange-title">Обмен этажами</h2>
+  <div id="exchange-menu">
+    <button id="export-floor">Экспорт выбранного этажа</button>
+    <button id="import-floor">Импорт этажа из JSON</button>
+    <input hidden type="file" id="floor-json" accept=".json,application/json" />
+    <button id="promote-floor">Перенести выбранный этаж в основной проект</button>
+    <button id="promote-all">Заменить основной проект целиком</button>
+    <button id="v5-export">Скачать черновик до аудита V5</button>
+    <button id="legacy-export">Скачать прежний черновик V4</button>
+    <button id="export-recovery">Скачать копию перед заменой</button>
+    <button id="restore-recovery">Вернуть проект из копии</button>
+  </div>
+  <div id="exchange-review" hidden>
+    <p id="exchange-description"></p>
+    <label id="exchange-target">Этаж назначения<select id="exchange-dest"></select></label>
+    <p id="exchange-impact" role="status"></p>
+    <button id="exchange-apply">Подтвердить замену</button>
+  </div>
+  <p id="exchange-error" role="alert"></p>
+  <button id="exchange-close">Закрыть</button>
+</dialog>

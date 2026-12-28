@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ЕКЕБ · Карта колледжа 3D</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <button id="collapse" title="Свернуть или показать список"><i data-lucide="panel-left"></i></button
+      ><b><img id="emblem" alt="" /></b>
+      <div><strong>ЕКЕБ</strong><span>Карта колледжа</span></div>
+      <small id="address"><i data-lucide="map-pin"></i>Актобе, ул. Маресьева, 105</small
+      ><button id="edit"><i data-lucide="pencil"></i>Редактор</button
+      ><button id="language" title="Язык интерфейса">ҚАЗ</button
+      ><button id="full" title="Полный экран"><i data-lucide="expand"></i></button>
+    </header>
+    <main>
+      <aside>
+        <h2>Помещения</h2>
+        <label
+          ><i data-lucide="search"></i
+          ><input type="search" placeholder="Найти помещение" aria-label="Поиск"
+        /></label>
+        <div id="filters"></div>
+        <section id="list"></section>
+      </aside>
+      <article>
+        <img id="archive" alt="Архивный план" /><canvas></canvas>
+        <div id="levels"></div>
+        <label id="spacing"
+          >Интервал<input type="range" min="6" max="24" value="12" aria-label="Расстояние между этажами"
+        /></label>
+        <div id="tags"></div>
+        <nav>
+          <span>Этаж</span><button>1</button><button>2</button><button disabled title="Нет модели">3</button
+          ><button disabled title="Нет модели">4</button
+          ><button id="building" title="Здание целиком"><i data-lucide="layers"></i>Все</button>
+        </nav>
+        <div id="view">
+          <button id="angle"><i data-lucide="box"></i>3D</button
+          ><button id="top"><i data-lucide="scan"></i>Сверху</button>
+        </div>
+        <div id="tools">
+          <button id="plus" title="Приблизить"><i data-lucide="plus"></i></button
+          ><button id="minus" title="Отдалить"><i data-lucide="minus"></i></button
+          ><button id="labels" title="Показать или скрыть подписи"><i data-lucide="tags"></i></button
+          ><button id="turn" title="Повернуть"><i data-lucide="rotate-cw"></i></button
+          ><button id="reset" title="Сбросить вид"><i data-lucide="maximize"></i></button>
+        </div>
+        <footer>
+          <span id="status"></span
+          ><button id="help" title="Управление"><i data-lucide="circle-help"></i>Управление</button>
+        </footer>
+        <div id="card" hidden></div>
+        <section id="walk-bar" hidden aria-label="Виртуальная прогулка">
+          <div>
+            <strong id="walk-title">Виртуальная прогулка</strong
+            ><span id="walk-status" aria-live="polite"></span>
+          </div>
+          <progress id="walk-progress" value="0" max="1"></progress>
+          <div class="walk-actions">
+            <button id="walk-pause">Пауза</button
+            ><select id="walk-speed" aria-label="Скорость">
+              <option value=".5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option></select
+            ><button id="walk-exit">Выйти</button>
+          </div>
+        </section>
+      </article>
+    </main>
+    <div id="editor" hidden></div>
+    <dialog>
+      <button id="close" aria-label="Закрыть">×</button>
+      <h2>Управление картой</h2>
+      <p>
+        Вращайте модель левой кнопкой мыши. Для сдвига удерживайте правую кнопку или Shift. Колесо меняет
+        масштаб.
+      </p>
+      <p>
+        На сенсорном экране сдвигайте карту пальцем, меняйте масштаб двумя. Для поворота используйте кнопку
+        ↻.
+      </p>
+      <p>
+        Выберите помещение на карте или в списке. Enter открывает первый результат поиска. В карточке
+        выберите точку отправления или нажмите «Путь», чтобы начать у входа. Esc сбрасывает вид.
+      </p>
+      <p>
+        Планировка предварительная. Звёздочка отмечает неподтверждённый номер. Третий этаж условно повторяет
+        четвёртый. Расположение дверей и лестничные переходы требуют сверки. В режиме «Все» можно раздвинуть этажи.
+      </p>
+      <p><a href="./classic/index.html">Открыть резервную версию</a></p>
+      <label>Просмотр GLB<input id="file" type="file" accept=".glb" /></label>
+      <div id="preview"></div>
+    </dialog>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
